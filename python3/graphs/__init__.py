@@ -2,9 +2,9 @@
 
 import math
 
-from .matrix_graph import MatrixGraph, DirectedMatrixGraph, UndirectedMatrixGraph
-from .list_graph import ListGraph, DirectedListGraph, UndirectedListGraph
 from .graph import Graph
+from .list_graph import DirectedListGraph, ListGraph, UndirectedListGraph
+from .matrix_graph import DirectedMatrixGraph, MatrixGraph, UndirectedMatrixGraph
 
 MAX_WEIGHT = math.inf
 

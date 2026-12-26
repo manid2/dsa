@@ -1,9 +1,8 @@
 # flake8: noqa: F401
 
 from .dijkstras import dijkstras_path
-from .kruskals import KruskalsMST
-from .prims import prims_mst
-from .knapsack import FractionalKnapsack
 from .huffman import HuffmanCoding
-from .optimal_merge import OptimalMergePatternWithList
-from .optimal_merge import OptimalMergePatternWithPQ
+from .knapsack import FractionalKnapsack
+from .kruskals import KruskalsMST
+from .optimal_merge import OptimalMergePatternWithList, OptimalMergePatternWithPQ
+from .prims import prims_mst

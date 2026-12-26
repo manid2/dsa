@@ -4,7 +4,7 @@ from binary_trees import BinaryNode, BinaryTree
 class TestBinaryTree:
     def test_binary_node(self):
         root = BinaryNode(2)
-        assert str(root) == '2'
+        assert str(root) == "2"
         assert len(root) == 1
 
         root.left = BinaryNode(1)

@@ -32,8 +32,7 @@ class LongestCommonSubsequence:
     def _get_len(self):
         m1 = self.m + 1
         n1 = self.n + 1
-        self.tab = [[0 for _ in range(n1)]
-                    for _ in range(m1)]
+        self.tab = [[0 for _ in range(n1)] for _ in range(m1)]
         for i in range(m1):
             for j in range(n1):
                 if i == 0 or j == 0:
@@ -41,8 +40,7 @@ class LongestCommonSubsequence:
                 elif self.s1[i - 1] == self.s2[j - 1]:
                     self.tab[i][j] = self.tab[i - 1][j - 1] + 1
                 else:
-                    self.tab[i][j] = max(self.tab[i - 1][j],
-                                         self.tab[i][j - 1])
+                    self.tab[i][j] = max(self.tab[i - 1][j], self.tab[i][j - 1])
         return self.tab[self.m][self.n]
 
     def _get_seq(self):
@@ -60,7 +58,7 @@ class LongestCommonSubsequence:
                 i -= 1
             else:
                 j -= 1
-        return ''.join(seq)
+        return "".join(seq)
 
     def get(self):
         return self.len, self.seq

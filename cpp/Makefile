@@ -7,6 +7,7 @@ all: tests check
 # Variables & source file targets
 # ============================================================================
 include ../mk/common.mk
+include ../mk/venv.mk
 
 CXX = /usr/bin/g++
 
@@ -58,11 +59,15 @@ $(BINS_CHECK):
 $(BINS_CLEAN):
 	rm -f $(BUILD_DIR)/$(@:-clean=.o) $(BUILD_DIR)/$(@:-clean=)
 
+# Formatting and C/C++ linting are handled by pre-commit
+# (clang-format hook in .pre-commit-config.yaml).
+# Per-file clang-format targets are kept for convenience.
+
 $(SRCS_FORMAT):
 	clang-format -i $(addsuffix .cpp,$(@:-format=))
 
 $(SRCS_LINT):
-	$(Q)echo "TODO lint $(addsuffix .cpp,$(@:-lint=))"
+	$(VENV_ACTIVATE) pre-commit run clang-format --files $(addsuffix .cpp,$(@:-lint=))
 
 # ============================================================================
 # Top level targets
@@ -75,9 +80,11 @@ check:
 clean:
 	rm -rf $(BINS)
 
-format: $(SRCS_FORMAT)
+format: venv
+	$(VENV_ACTIVATE) pre-commit run clang-format --all-files
 
-lint:
+lint: venv
+	$(VENV_ACTIVATE) pre-commit run clang-format --all-files
 
 .PHONY: tests check clean format lint $(BINS_CHECK) $(BINS_CLEAN) \
 	$(SRCS_FORMAT) $(SRCS_LINT)

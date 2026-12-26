@@ -1,0 +1,56 @@
+default_install_hook_types:
+  - pre-commit
+default_stages:
+  - pre-commit
+
+repos:
+  - repo: https://github.com/astral-sh/ruff-pre-commit
+    rev: v0.14.5
+    hooks:
+      - id: ruff-check
+        files: ^python3/
+        args: [--output-format, github, --fix]
+      - id: ruff-format
+        files: ^python3/
+
+  - repo: https://github.com/pre-commit/mirrors-clang-format
+    rev: v20.1.8
+    hooks:
+      - id: clang-format
+        files: ^cpp/.*\.(cpp|hpp|cc|hh|c|h)$
+        args: [--style=file, -i, --verbose, --Werror]
+
+  - repo: https://github.com/pre-commit/mirrors-mypy
+    rev: v2.1.0
+    hooks:
+      - id: mypy
+        types: [python]
+        args: [python3]
+        pass_filenames: false
+        additional_dependencies: []
+
+  - repo: https://github.com/jumanjihouse/pre-commit-hook-yamlfmt
+    rev: 0.2.3
+    hooks:
+      - id: yamlfmt
+        files: \.(yml|yaml)$
+        exclude: ^docs/sde/
+        args: [--mapping, '2', --sequence, '4', --offset, '2', --preserve_null, --implicit_start]
+
+  - repo: local
+    hooks:
+      - id: forbid-pytest-ini
+        name: Forbid pytest.ini (use pyproject.toml instead)
+        language: fail
+        entry: pytest.ini is forbidden. Use [tool.pytest.ini_options] in pyproject.toml instead.
+        files: ^pytest\.ini$
+
+      - id: check-filenames
+        name: Check for spaces in all filenames
+        entry: bash
+        args:
+          - -c
+          - git ls-files | grep " " && echo "Filenames should not contain spaces!" && exit 1 || exit 0
+        language: system
+        always_run: true
+        pass_filenames: false

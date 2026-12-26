@@ -1,4 +1,4 @@
-from graphs import DirectedMatrixGraph, MAX_WEIGHT
+from graphs import MAX_WEIGHT, DirectedMatrixGraph
 
 
 class TravellingSalesman(DirectedMatrixGraph):
@@ -39,8 +39,7 @@ class TravellingSalesman(DirectedMatrixGraph):
         self.min_path = self._get_min_path()
 
     def _get_init_memo(self):
-        return [[-1 for _ in range(self.vertices)]
-                for _ in range(2 ** self.vertices)]
+        return [[-1 for _ in range(self.vertices)] for _ in range(2**self.vertices)]
 
     def _get_min_cost(self):
         return self._tsp(1, self.source)
@@ -65,7 +64,7 @@ class TravellingSalesman(DirectedMatrixGraph):
         return min_cost
 
     def _get_min_path(self):
-        return 't'
+        return "t"
 
     def get(self):
         return self.min_cost, self.min_path

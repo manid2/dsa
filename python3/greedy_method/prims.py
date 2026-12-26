@@ -20,7 +20,6 @@ def prims_mst(graph):
     min_cost = 0
 
     while False in selected_nodes:
-
         # Use infinite weight to select the initial minimum weight
         min_weight = MAX_WEIGHT
         a = b = 0

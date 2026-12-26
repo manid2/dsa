@@ -1,7 +1,6 @@
-from graphs import UndirectedMatrixGraph, UndirectedListGraph
-from ds import KnapsackItem
-
 import greedy_method as gm
+from ds import KnapsackItem
+from graphs import UndirectedListGraph, UndirectedMatrixGraph
 
 
 def _add_edges(g):
@@ -41,10 +40,7 @@ class TestGreedyMethodLGraphs:
 class TestGreedyMethodKnapsack:
     def test_fractional_knapsack(self):
         exp_res = 240.0
-        items = [KnapsackItem(p, w)
-                 for p, w in [(60, 10),
-                              (100, 20),
-                              (120, 30)]]
+        items = [KnapsackItem(p, w) for p, w in [(60, 10), (100, 20), (120, 30)]]
         capacity = 50
         ks = gm.FractionalKnapsack(items, capacity)
         assert ks.get() == exp_res
@@ -52,28 +48,16 @@ class TestGreedyMethodKnapsack:
 
 class TestGreedyMethodHuffmanCoding:
     def test_huffman_coding(self):
-        exp_res = {'f': '0',
-                   'c': '100',
-                   'd': '101',
-                   'a': '1100',
-                   'b': '1101',
-                   'e': '111'}
+        exp_res = {"f": "0", "c": "100", "d": "101", "a": "1100", "b": "1101", "e": "111"}
 
-        chars_freqs = {'a': 5,
-                       'b': 9,
-                       'c': 12,
-                       'd': 13,
-                       'e': 16,
-                       'f': 45}
+        chars_freqs = {"a": 5, "b": 9, "c": 12, "d": 13, "e": 16, "f": 45}
 
         hc = gm.HuffmanCoding(chars_freqs)
         assert hc.compress() == exp_res
 
 
 class TestGreedyMethodOptimalMergePattern:
-    exp_io = {14: [2, 3, 4],
-              205: [5, 10, 20, 30, 30],
-              96: [8, 8, 8, 8, 8]}
+    exp_io = {14: [2, 3, 4], 205: [5, 10, 20, 30, 30], 96: [8, 8, 8, 8, 8]}
 
     def test_optimal_merge_pq(self):
         for exp_res, li in self.exp_io.items():

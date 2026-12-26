@@ -1,12 +1,9 @@
 import pytest
 
-from graphs import MAX_WEIGHT
-from graphs import DirectedMatrixGraph, DirectedListGraph
-from graphs import NegativeCycleError
-from ds import KnapsackItem
-from binary_trees import BinaryNode, BinarySearchTree
-
 import dynamic_programming as dp
+from binary_trees import BinaryNode, BinarySearchTree
+from ds import KnapsackItem
+from graphs import MAX_WEIGHT, DirectedListGraph, DirectedMatrixGraph, NegativeCycleError
 
 
 def test_dynamic_programming_fibonacci():
@@ -46,25 +43,21 @@ def test_dynamic_programming_multi_stage_graph():
 
 
 def test_dynamic_programming_floyd_warshall():
-    exp_res = [[0, 3, 5, 6],
-               [5, 0, 2, 3],
-               [3, 6, 0, 1],
-               [2, 5, 7, 0]]
+    exp_res = [[0, 3, 5, 6], [5, 0, 2, 3], [3, 6, 0, 1], [2, 5, 7, 0]]
 
     x = MAX_WEIGHT
     g = DirectedMatrixGraph(4)
-    g.add_edges([[0, 3, x, 7],
-                 [8, 0, 2, x],
-                 [5, x, 0, 1],
-                 [2, x, x, 0]])
+    g.add_edges([[0, 3, x, 7], [8, 0, 2, x], [5, x, 0, 1], [2, x, x, 0]])
     e = dp.floyd_warshall(g)
     assert e == exp_res
 
 
 class TestDynamicProgrammingMatrixChainMultiplication:
-    exp_io = {(30, '(((A1A2)A3)A4)'): [1, 2, 3, 4, 3],
-              (0, 'A1'): [10, 20],
-              (722, '(A1A2)'): [19, 2, 19]}
+    exp_io = {
+        (30, "(((A1A2)A3)A4)"): [1, 2, 3, 4, 3],
+        (0, "A1"): [10, 20],
+        (722, "(A1A2)"): [19, 2, 19],
+    }
 
     def test_matrix_chain_multiplication(self):
         for exp_res, li in self.exp_io.items():
@@ -92,11 +85,7 @@ class TestDynamicProgrammingBellamanFord:
 class TestDynamicProgrammingKnapsack:
     def test_zero_one_knapsack(self):
         exp_res = (8, [0, 1, 0, 1])
-        items = [KnapsackItem(p, w)
-                 for p, w in [(1, 2),
-                              (2, 3),
-                              (5, 4),
-                              (6, 5)]]
+        items = [KnapsackItem(p, w) for p, w in [(1, 2), (2, 3), (5, 4), (6, 5)]]
         capacity = 8
         ks = dp.ZeroOneKnapsack(items, capacity)
         assert ks.get() == exp_res
@@ -116,8 +105,9 @@ class TestDynamicProgrammingOptimalBST:
         bst = BinarySearchTree(root)
 
         exp_res = (2, bst)
-        items = [dp.OptimalBSTItem(k, p, q)
-                 for k, p, q in zip(keys, success, unsuccess)]
+        items = [
+            dp.OptimalBSTItem(k, p, q) for k, p, q in zip(keys, success, unsuccess, strict=False)
+        ]
         ob = dp.OptimalBST(items)
         assert ob.get() == exp_res
 
@@ -127,11 +117,8 @@ class TestDynamicProgrammingTravellingSalesman:
         source = 0
         vertices = 4
 
-        exp_res_1 = (50, 't')
-        edges_1 = [[0, 20, 42, 25],
-                   [20, 0, 30, 34],
-                   [42, 30, 0, 10],
-                   [25, 34, 10, 0]]
+        exp_res_1 = (50, "t")
+        edges_1 = [[0, 20, 42, 25], [20, 0, 30, 34], [42, 30, 0, 10], [25, 34, 10, 0]]
 
         _io = [(edges_1, exp_res_1)]
 

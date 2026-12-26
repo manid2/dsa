@@ -1,14 +1,14 @@
 """
- * Print odd & even numbers in sync with 2 threads
- *
- * Example:
- * thread 1: 1
- * thread 2: 2
- * thread 1: 3
- * thread 2: 4
+* Print odd & even numbers in sync with 2 threads
+*
+* Example:
+* thread 1: 1
+* thread 2: 2
+* thread 1: 3
+* thread 2: 4
 """
 
-from threading import Thread, Lock, Condition
+from threading import Condition, Lock, Thread
 
 
 class ThreadsOddEven:

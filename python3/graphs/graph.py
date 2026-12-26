@@ -35,9 +35,11 @@ class Graph(ABC):
         if self.is_valid_edges(edges):
             self.edges = edges
         else:
-            raise ValueError("Invalid adjacency matrix, " +
-                             "a valid matrix must be " +
-                             f"{self.vertices} x {self.vertices}")
+            raise ValueError(
+                "Invalid adjacency matrix, "
+                + "a valid matrix must be "
+                + f"{self.vertices} x {self.vertices}"
+            )
 
     @abstractmethod
     def no_edge(self, a, b):
@@ -51,9 +53,11 @@ class Graph(ABC):
         if self.is_valid_node(a) and self.is_valid_node(b):
             self.add_valid_edge(a, b, weight)
         else:
-            raise ValueError(f"Invalid nodes {a}, {b}, " +
-                             "a valid node is in range " +
-                             f"[0, {self.vertices - 1}]")
+            raise ValueError(
+                f"Invalid nodes {a}, {b}, "
+                + "a valid node is in range "
+                + f"[0, {self.vertices - 1}]"
+            )
 
     def has_edge(self, a, b):
         return not self.no_edge(a, b)

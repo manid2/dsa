@@ -78,9 +78,7 @@ TEST(shortestPaths, _bf_desc) {
   _edges.push_back(nge);
 
   vi2_t _distances = {
-      {0, -2, 8, 5},
-      {0, -1, 2, -2, 1},
-      {NX}, // When graph has negative cycle
+      {0, -2, 8, 5}, {0, -1, 2, -2, 1}, {NX}, // When graph has negative cycle
   };
 
   int n = size(_nodes);

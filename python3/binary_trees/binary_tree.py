@@ -67,5 +67,5 @@ class BinaryTree:
         mid = len(keys) // 2
         root = BinaryNode(keys[mid])
         root.left = self._from_list_in_order(keys[:mid])
-        root.right = self._from_list_in_order(keys[mid + 1:])
+        root.right = self._from_list_in_order(keys[mid + 1 :])
         return root

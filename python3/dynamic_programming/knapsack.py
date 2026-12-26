@@ -14,8 +14,7 @@ class ZeroOneKnapsack(Knapsack):
 
     def __init__(self, items, capacity):
         super().__init__(items, capacity)
-        self.k = [[0 for w in range(self.capacity + 1)]
-                  for i in range(self.n_items + 1)]
+        self.k = [[0 for w in range(self.capacity + 1)] for i in range(self.n_items + 1)]
         self.max_weight = self._get_max_weight()
         self.included_items = self._get_included_items()
 

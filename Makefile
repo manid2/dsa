@@ -12,8 +12,9 @@ TESTS_SUB_DIRS:=$(foreach subdir,$(SUB_DIRS),tests-$(subdir))
 CHECK_SUB_DIRS:=$(foreach subdir,$(SUB_DIRS),check-$(subdir))
 CLEAN_SUB_DIRS:=$(foreach subdir,$(SUB_DIRS),clean-$(subdir))
 
-FORMAT_SUB_DIRS:=$(foreach subdir,$(SUB_DIRS),format-$(subdir))
-LINT_SUB_DIRS:=$(foreach subdir,$(SUB_DIRS),lint-$(subdir))
+# python3 and docs have venv-based format/lint; c/cpp handled by pre-commit hooks
+FORMAT_SUB_DIRS:=$(foreach subdir,python3 docs,format-$(subdir))
+LINT_SUB_DIRS:=$(foreach subdir,python3 docs,lint-$(subdir))
 
 $(SUB_DIRS): venv
 	$(MAKE) -C $@
@@ -34,15 +35,16 @@ $(LINT_SUB_DIRS):
 	$(MAKE) -C $(@:lint-%=%) lint
 
 # ============================================================================
-# Setup venv for python and docs
+# Setup uv venv for python and docs
 # ============================================================================
 include mk/venv.mk
 
 venv: $(VENV_DONE)
 
-$(VENV_DONE): requirements.txt
-	test -d $(VENV_DIR) || python3 -m venv $(VENV_DIR)
-	$(VENV_ACTIVATE) pip install -Ur requirements.txt
+$(VENV_DONE): pyproject.toml
+	@command -v uv >/dev/null 2>&1 || { echo "ERROR: uv not installed. See https://docs.astral.sh/uv/getting-started/installation/"; exit 1; }
+	uv venv --seed
+	uv sync --all-groups
 	touch $(VENV_DONE)
 
 # ============================================================================

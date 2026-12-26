@@ -1,0 +1,66 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "dsa-python"
+version = "0.1.0"
+description = "Data structures and algorithms in Python 3"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = []
+
+[tool.setuptools.packages.find]
+include = ["python3*"]
+
+[dependency-groups]
+test = [
+    "pytest>=8.0",
+]
+lint = [
+    "ruff>=0.14",
+    "mypy>=1.10",
+    "pre-commit>=4.0",
+]
+docs = [
+    "Sphinx>=7.0",
+    "sphinx-rtd-theme>=2.0",
+    "alabaster>=0.7",
+    "Babel>=2.0",
+    "docutils>=0.20",
+    "imagesize>=1.4",
+    "Jinja2>=3.0",
+    "MarkupSafe>=2.0",
+    "Pygments>=2.0",
+    "snowballstemmer>=2.2",
+    "typing-extensions>=4.0",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+src = ["python3"]
+
+[tool.ruff.lint]
+# pycodestyle (E), pyflakes (F), isort (I), bugbear (B)
+select = ["E", "F", "I", "B"]
+ignore = ["E501"]
+
+[tool.ruff.format]
+quote-style = "double"
+indent-style = "space"
+skip-magic-trailing-comma = true
+
+[tool.ruff.lint.isort]
+split-on-trailing-comma = false
+
+[tool.pytest.ini_options]
+testpaths = ["python3/tests"]
+pythonpath = ["python3"]
+
+[tool.mypy]
+python_version = "3.10"
+warn_return_any = true
+warn_unused_ignores = true
+ignore_missing_imports = true
+disallow_untyped_defs = false

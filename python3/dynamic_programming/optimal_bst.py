@@ -37,8 +37,7 @@ class OptimalBST:
 
     def _get_init_table(self):
         n1 = self.n + 1
-        return [[0 for _ in range(n1)]
-                for _ in range(n1)]
+        return [[0 for _ in range(n1)] for _ in range(n1)]
 
     def _calc(self):
         n1 = self.n + 1

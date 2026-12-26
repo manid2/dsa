@@ -5,12 +5,10 @@ class MatrixGraph(Graph):
     """This graph is represented using adjacency matrix"""
 
     def get_init_edges(self):
-        return [[self.init for col in range(self.vertices)]
-                for row in range(self.vertices)]
+        return [[self.init for col in range(self.vertices)] for row in range(self.vertices)]
 
     def is_valid_edges(self, edges):
-        return (self.vertices == len(edges) and
-                self.vertices == len(edges[0]))
+        return self.vertices == len(edges) and self.vertices == len(edges[0])
 
     def print(self):
         for i in range(self.vertices):

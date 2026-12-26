@@ -8,37 +8,28 @@ all: tests check
 # ============================================================================
 include ../mk/venv.mk
 
-PYLINT:=pylint --rcfile=../.pylintrc.toml
-
-MODULES:=$(sort $(dir $(shell $(GIT_LS) -- '*/__init__.py')))
-
 venv: $(VENV_DONE)
 
 $(VENV_DONE):
-	$(MAKE) -C ../ venv
-
-flake8: venv
-	$(VENV_ACTIVATE) flake8 $(MODULES)
-
-pylint: venv
-	$(VENV_ACTIVATE) $(PYLINT) $(MODULES)
+	$(MAKE) -C .. venv
 
 # ============================================================================
 # Top level targets
 # ============================================================================
-tests: lint
-	touch $(VENV_DIR)/testsdone
-
-check: $(VENV_DIR)/testsdone
+tests: venv
 	$(VENV_ACTIVATE) pytest
+
+check: venv
+	$(VENV_ACTIVATE) pre-commit run ruff-check --all-files
+	$(VENV_ACTIVATE) pre-commit run mypy --all-files
 
 clean:
 
 format: venv
-	$(Q)echo "Formatting python source files..."
-	$(Q)$(VENV_ACTIVATE) autopep8 -iar $(MODULES)
+	$(VENV_ACTIVATE) pre-commit run ruff-format --all-files
 
-lint: flake8 pylint
-	$(info Linting OK.)
+lint: venv
+	$(VENV_ACTIVATE) pre-commit run ruff-check --all-files
+	$(VENV_ACTIVATE) pre-commit run mypy --all-files
 
-.PHONY: tests check clean format lint
+.PHONY: tests check clean format lint venv

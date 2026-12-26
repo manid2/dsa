@@ -1,4 +1,4 @@
-from graphs import DirectedMatrixGraph, MAX_WEIGHT
+from graphs import MAX_WEIGHT, DirectedMatrixGraph
 
 
 class MultiStageGraph(DirectedMatrixGraph):

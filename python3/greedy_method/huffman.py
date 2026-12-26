@@ -7,7 +7,7 @@ class HuffmanNode:
         self.freq = freq
         self.left = left
         self.right = right
-        self.bits = ''
+        self.bits = ""
 
     def __lt__(self, nxt):
         return self.freq < nxt.freq
@@ -18,7 +18,7 @@ class HuffmanTree:
         self.encoded_bits = {}
         self.walk(nodes.get())
 
-    def walk(self, node, bits=''):
+    def walk(self, node, bits=""):
         new_bits = bits + str(node.bits)
 
         if node.left:
@@ -27,7 +27,7 @@ class HuffmanTree:
         if node.right:
             self.walk(node.right, new_bits)
 
-        if (not node.left and not node.right):
+        if not node.left and not node.right:
             self.encoded_bits[node.char] = new_bits
 
     def get(self):
@@ -69,8 +69,6 @@ class HuffmanCoding:
             left.bits = 0
             right.bits = 1
 
-            new_node = HuffmanNode(left.char + right.char,
-                                   left.freq + right.freq,
-                                   left, right)
+            new_node = HuffmanNode(left.char + right.char, left.freq + right.freq, left, right)
             nodes.put(new_node)
         return HuffmanTree(nodes).get()
