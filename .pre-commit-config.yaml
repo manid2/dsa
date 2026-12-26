@@ -17,7 +17,7 @@ repos:
     rev: v20.1.8
     hooks:
       - id: clang-format
-        files: ^cpp/.*\.(cpp|hpp|cc|hh|c|h)$
+        files: ^(c|cpp)/.*\.(c|cpp|hpp|cc|hh|h)$
         args: [--style=file, -i, --verbose, --Werror]
 
   - repo: https://github.com/pre-commit/mirrors-mypy

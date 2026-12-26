@@ -1,9 +1,11 @@
 # ============================================================================
 # Default targets
 # ============================================================================
-all: tests check
+all: check
 
-all: html
+# `tests` is a no-op for docs: there are no executable tests; `build`
+# produces the documentation.
+tests:
 
 # ============================================================================
 # Variables & source file targets
@@ -15,21 +17,18 @@ SPHINXOPTS    =
 SOURCEDIR     = .
 BUILDDIR      = output
 
+# `build` builds the HTML documentation.
+build: html
+
 html: venv
 	$(Q)$(VENV_ACTIVATE) $(SPHINXBUILD) -M $@ \
 		"$(SOURCEDIR)" "$(BUILDDIR)" $(SPHINXOPTS)
 
-venv: $(VENV_DONE)
-
-$(VENV_DONE):
-	$(MAKE) -C ../ venv
-
 # ============================================================================
 # Top level targets
 # ============================================================================
-tests: html
-
-check:
+# check: lint, then tests, then build the docs
+check: lint tests build
 
 clean:
 	rm -rf "$(BUILDDIR)"
@@ -38,4 +37,4 @@ format:
 
 lint:
 
-.PHONY: tests check clean format lint
+.PHONY: all tests check clean format lint build html

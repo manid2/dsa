@@ -1,7 +1,11 @@
 # ============================================================================
 # Default targets
 # ============================================================================
-all: tests check
+all: check
+
+# `tests` is an alias for `check` (Unix convention): lint, build & run tests
+# once each, no repetition.
+tests: check
 
 # ============================================================================
 # Targets for sub directories
@@ -19,10 +23,12 @@ LINT_SUB_DIRS:=$(foreach subdir,python3 docs,lint-$(subdir))
 $(SUB_DIRS): venv
 	$(MAKE) -C $@
 
-$(TESTS_SUB_DIRS): venv
+# tests-<subdir>: run only the subdir's tests
+$(TESTS_SUB_DIRS):
 	$(MAKE) -C $(@:tests-%=%) tests
 
-$(CHECK_SUB_DIRS): $(TESTS_SUB_DIRS)
+# check-<subdir>: lint, build & run the subdir's tests (each once)
+$(CHECK_SUB_DIRS):
 	$(MAKE) -C $(@:check-%=%) check
 
 $(CLEAN_SUB_DIRS):
@@ -38,14 +44,6 @@ $(LINT_SUB_DIRS):
 # Setup uv venv for python and docs
 # ============================================================================
 include mk/venv.mk
-
-venv: $(VENV_DONE)
-
-$(VENV_DONE): pyproject.toml
-	@command -v uv >/dev/null 2>&1 || { echo "ERROR: uv not installed. See https://docs.astral.sh/uv/getting-started/installation/"; exit 1; }
-	uv venv --seed
-	uv sync --all-groups
-	touch $(VENV_DONE)
 
 # ============================================================================
 # Targets for C++ binaries
@@ -69,8 +67,6 @@ $(CPP_ALL):
 # ============================================================================
 # Top level targets
 # ============================================================================
-tests: $(TESTS_SUB_DIRS)
-
 check: $(CHECK_SUB_DIRS)
 
 clean: $(CLEAN_SUB_DIRS)
@@ -83,6 +79,6 @@ lint: $(LINT_SUB_DIRS)
 tags:
 	./mktags
 
-.PHONY: venv tests check clean format lint tags $(SUB_DIRS) $(CLEAN_SUB_DIRS)\
-	$(TESTS_SUB_DIRS) $(FORMAT_SUB_DIRS) $(LINT_SUB_DIRS) $(CPP_ALL) \
-	$(CPP_BINS_CHECK)
+.PHONY: venv all tests check clean format lint tags $(SUB_DIRS) $(CLEAN_SUB_DIRS)\
+	$(TESTS_SUB_DIRS) $(CHECK_SUB_DIRS) $(FORMAT_SUB_DIRS) $(LINT_SUB_DIRS)\
+	$(CPP_ALL) $(CPP_BINS_CHECK)

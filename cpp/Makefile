@@ -73,9 +73,9 @@ $(SRCS_LINT):
 # Top level targets
 # ============================================================================
 tests: $(BINS)
-
-check:
 	$(Q)cd .. && scripts/run_tests.py
+
+check: lint tests
 
 clean:
 	rm -rf $(BINS)

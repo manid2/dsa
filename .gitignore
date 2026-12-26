@@ -3,6 +3,9 @@ __pycache__
 # ignore virtual environment directory
 .venv
 
+# ignore Python build artifacts
+*.egg-info
+
 # ignore tags
 GPATH
 GRTAGS
@@ -19,3 +22,4 @@ docs/output
 # ignore c/cpp compiled output
 a.out
 build/
+c/build/
